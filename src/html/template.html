@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BAREBONE</title>
+  </head>
+  <body>
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <div class="root" id="root">
+      <div class="banner">Dashboard Template VISVA</div>
+      <div class="sidepanel">
+        <label for="max_weight">Filter for weight below ___ kg</label>
+        <input
+          type="text"
+          id="max_weight"
+          value="120"
+          name="max_weight"
+          placeholder="Max. weight..."
+        />
+        <button id="load_data_button" class="button">Load data</button>
+        <hr />
+        <label>Boardgames dataset</label>
+        <button id="load_boardgames_button" class="button">Load boardgames</button>
+        <div style="margin-top:10px">
+          <label for="label_field">LDA label field</label>
+          <select id="label_field">
+            <option value="category">Primary category</option>
+            <option value="designer">Designer</option>
+          </select>
+          <label for="lda_components">Components</label>
+          <input id="lda_components" type="number" min="1" max="3" value="2" style="width:50px" />
+          <div style="margin-top:6px">
+            <label><input type="checkbox" id="include_numeric" checked /> Include numeric features</label>
+            <label style="margin-left:8px"><input type="checkbox" id="include_mechanics" checked /> Include mechanics</label>
+          </div>
+          <button id="run_lda_button" class="button">Run LDA</button>
+        </div>
+      </div>
+      <div class="visualizations">
+        <div class="barchart">
+          <svg class="svg_root" id="barchart_svg">
+            <g id="g_x_axis_barchart"></g>
+            <g id="g_y_axis_barchart"></g>
+            <g id="g_barchart"></g>
+          </svg>
+        </div>
+        <div class="scatterplot">
+          <svg class="svg_root" id="scatterplot_svg">
+            <g id="g_x_axis_scatterplot"></g>
+            <g id="g_y_axis_scatterplot"></g>
+            <g id="g_scatterplot"></g>
+          </svg>
+        </div>
+        <div class="lda_plot">
+          <svg class="svg_root" id="lda_svg">
+            <g id="g_x_axis_lda"></g>
+            <g id="g_y_axis_lda"></g>
+            <g id="g_lda"></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

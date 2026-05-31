@@ -1,0 +1,108 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boardgames Visualization — Slides</title>
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@4/dist/reveal.css">
+    <link rel="stylesheet" href="https://unpkg.com/reveal.js@4/dist/theme/black.css">
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section>
+          <h1>Boardgames Visualization (Task 2)</h1>
+          <p>Course — Author — 2026-05-26</p>
+        </section>
+
+        <section>
+          <h2>Objectives</h2>
+          <ul>
+            <li>Explore dataset and provide interactive comparisons using LDA</li>
+            <li>Tasks: 2.1 Explore, 2.2 LDA projection, 2.3 LDA parameter interactions</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Dataset</h2>
+          <p>`boardgames_100.json` — top 100 boardgames: playtime, rating, reviews, categories, mechanics, players</p>
+        </section>
+
+        <section>
+          <h2>Task 2.1 — Exploration</h2>
+          <ul>
+            <li>Server-side preprocessing: playtime bins, rating-by-player buckets, scatter summary</li>
+            <li>Visuals: playtime histogram, rating-by-players bars, playtime×rating scatter</li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+            <div style="width:45%"><img src="screenshots/barchart.png" alt="Playtime histogram" style="max-width:100%"/></div>
+            <div style="width:45%"><img src="screenshots/scatterplot.png" alt="Rating by players" style="max-width:100%"/></div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Task 2.2 — LDA</h2>
+          <ul>
+            <li>Client-side LDA using `ml-matrix`</li>
+            <li>Features: normalized numeric + category/mechanics encodings</li>
+            <li>Visualization: 2D projection colored by primary category</li>
+          </ul>
+          <div style="margin-top:12px"><img src="screenshots/lda.png" alt="LDA projection" style="max-width:80%"/></div>
+        </section>
+
+        <section>
+          <h2>Task 2.3 — Interactions</h2>
+          <ul>
+            <li>Controls: choose label field, include/exclude numeric/mechanics, number of components</li>
+            <li>Live recompute client-side for responsiveness</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>5-tuplas (required)</h2>
+          <ul>
+            <li><strong>Histogram</strong>: data=avgPlaytime/count/avgRating, task=distribution, encodings=bin→x/count→y, transform=bin+aggregate, interaction=tooltip</li>
+            <li><strong>Rating-by-players</strong>: data=minplayers/avgRating/count, task=compare buckets, encodings=bucket→x/avgRating→y, transform=bucket+aggregate, interaction=tooltip</li>
+            <li><strong>LDA scatter</strong>: data=LDA1/LDA2/label/rating/playtime, task=cluster/compare, encodings=xy+color, transform=z-score+one/multi-hot+LDA, interaction=tooltip+controls</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Results & Observations</h2>
+          <p>Use the live demo to inspect clusters and outliers. Screenshots can be added here.</p>
+        </section>
+
+        <section>
+          <h2>Demo</h2>
+          <ol>
+            <li>npm install</li>
+            <li>npm run dev</li>
+            <li>Open <a href="http://localhost:3000">http://localhost:3000</a></li>
+            <li>Click <strong>Load boardgames</strong> then <strong>Run LDA</strong></li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Next steps</h2>
+          <ul>
+            <li>Improve feature selection, add PCA baseline, tune preprocessing</li>
+            <li>Polish UI and add export / share features</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Questions</h2>
+          <p>Contact / repo link</p>
+        </section>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/reveal.js@4/dist/reveal.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        center: true
+      })
+    </script>
+  </body>
+</html>
